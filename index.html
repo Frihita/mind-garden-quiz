@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mind Garden - Root Thought</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a3e 0%, #2d2d5f 50%, #16213e 100%);
+            font-family: 'Nunito', sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .petal {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.8) 0%, rgba(255, 182, 193, 0) 70%);
+            border-radius: 50% 0;
+            pointer-events: none;
+            animation: petalFloat 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translateY(-100px) translateX(50px) scale(1.2);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-50px) translateX(-30px) scale(0.8);
+                opacity: 0.5;
+            }
+            75% {
+                transform: translateY(-150px) translateX(-50px) scale(1.1);
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes petalFloat {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .quiz-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #a8dadc, #f1faee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(168, 218, 220, 0.5);
+        }
+
+        .vibe-line {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 50px;
+            opacity: 0.9;
+            font-style: italic;
+            color: #e9c46a;
+        }
+
+        .card-container {
+            width: 450px;
+            min-height: 400px;
+            perspective: 1000px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, rgba(168, 218, 220, 0.5), rgba(241, 250, 238, 0.3));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: -1;
+        }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            background: linear-gradient(90deg, #f1faee, #a8dadc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .question {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .thought-box {
+            width: 100%;
+            min-height: 100px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(168, 218, 220, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .thought-box:focus {
+            outline: none;
+            border-color: rgba(168, 218, 220, 0.6);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(168, 218, 220, 0.3);
+        }
+
+        .thought-box::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .plant-button {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #a8dadc, #e9c46a);
+            color: #1a1a3e;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plant-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(168, 218, 220, 0.4);
+        }
+
+        .plant-button:active {
+            transform: translateY(0);
+        }
+
+        .flower-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .flower-container.show {
+            opacity: 1;
+        }
+
+        .flower {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .petal-flower {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff6b9d, #feca57);
+            border-radius: 50% 50% 50% 0;
+            transform-origin: bottom right;
+            opacity: 0;
+            animation: bloomPetal 1.5s ease-out forwards;
+        }
+
+        .petal-flower:nth-child(1) { transform: rotate(0deg); animation-delay: 0s; }
+        .petal-flower:nth-child(2) { transform: rotate(45deg); animation-delay: 0.1s; }
+        .petal-flower:nth-child(3) { transform: rotate(90deg); animation-delay: 0.2s; }
+        .petal-flower:nth-child(4) { transform: rotate(135deg); animation-delay: 0.3s; }
+        .petal-flower:nth-child(5) { transform: rotate(180deg); animation-delay: 0.4s; }
+        .petal-flower:nth-child(6) { transform: rotate(225deg); animation-delay: 0.5s; }
+        .petal-flower:nth-child(7) { transform: rotate(270deg); animation-delay: 0.6s; }
+        .petal-flower:nth-child(8) { transform: rotate(315deg); animation-delay: 0.7s; }
+
+        .flower-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 25px;
+            height: 25px;
+            background: radial-gradient(circle, #feca57, #ff6b9d);
+            border-radius: 50%;
+            opacity: 0;
+            animation: bloomCenter 1.5s ease-out 0.8s forwards;
+        }
+
+        @keyframes bloomPetal {
+            0% {
+                transform: scale(0) rotate(var(--rotation));
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(var(--rotation));
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes bloomCenter {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .completion-message {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #e9c46a;
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 1s ease 1s;
+            text-align: center;
+        }
+
+        .completion-message.show {
+            opacity: 1;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 490px) {
+            .card-container {
+                width: 100%;
+                max-width: 450px;
+            }
+            
+            .quiz-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="quiz-title">The Mind Garden</h1>
+    <p class="vibe-line">Every act of care starts as a seed.</p>
+    
+    <div class="card-container">
+        <div class="card" id="rootCard">
+            <h2 class="card-title">Root Thought</h2>
+            <p class="question">When was the last time you made someone feel genuinely cared for?</p>
+            
+            <textarea class="thought-box" id="thoughtBox" placeholder="Share your reflection here..." rows="4"></textarea>
+            
+            <button class="plant-button" id="plantButton">Plant Thought</button>
+            
+            <div class="flower-container" id="flowerContainer">
+                <div class="flower">
+                    <div class="petal-flower" style="--rotation: 0deg;"></div>
+                    <div class="petal-flower" style="--rotation: 45deg;"></div>
+                    <div class="petal-flower" style="--rotation: 90deg;"></div>
+                    <div class="petal-flower" style="--rotation: 135deg;"></div>
+                    <div class="petal-flower" style="--rotation: 180deg;"></div>
+                    <div class="petal-flower" style="--rotation: 225deg;"></div>
+                    <div class="petal-flower" style="--rotation: 270deg;"></div>
+                    <div class="petal-flower" style="--rotation: 315deg;"></div>
+                    <div class="flower-center"></div>
+                </div>
+            </div>
+            
+            <div class="completion-message" id="completionMessage">
+                You just planted a memory of kindness.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                document.body.appendChild(particle);
+            }
+        }
+
+        // Create floating petals
+        function createPetals() {
+            for (let i = 0; i < 10; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDelay = Math.random() * 20 + 's';
+                petal.style.animationDuration = (20 + Math.random() * 10) + 's';
+                document.body.appendChild(petal);
+            }
+        }
+
+        createParticles();
+        createPetals();
+
+        const plantButton = document.getElementById('plantButton');
+        const thoughtBox = document.getElementById('thoughtBox');
+        const flowerContainer = document.getElementById('flowerContainer');
+        const completionMessage = document.getElementById('completionMessage');
+        const question = document.querySelector('.question');
+        const cardTitle = document.querySelector('.card-title');
+
+        plantButton.addEventListener('click', function() {
+            // Check if there's any text in the thought box
+            if (thoughtBox.value.trim() === '') {
+                thoughtBox.style.borderColor = 'rgba(255, 107, 157, 0.6)';
+                setTimeout(() => {
+                    thoughtBox.style.borderColor = 'rgba(168, 218, 220, 0.3)';
+                }, 2000);
+                return;
+            }
+
+            // Hide the original elements
+            question.style.opacity = '0';
+            thoughtBox.style.opacity = '0';
+            plantButton.style.opacity = '0';
+            cardTitle.style.marginBottom = '20px';
+
+            // Show flower animation
+            setTimeout(() => {
+                flowerContainer.classList.add('show');
+                completionMessage.classList.add('show');
+                
+                // Hide input elements
+                thoughtBox.classList.add('hidden');
+                plantButton.classList.add('hidden');
+            }, 500);
+        });
+
+        // Add glow effect on focus
+        thoughtBox.addEventListener('focus', function() {
+            this.style.boxShadow = '0 0 30px rgba(168, 218, 220, 0.4)';
+        });
+
+        thoughtBox.addEventListener('blur', function() {
+            this.style.boxShadow = 'none';
+        });
+    </script>
+</body>
+</html>
